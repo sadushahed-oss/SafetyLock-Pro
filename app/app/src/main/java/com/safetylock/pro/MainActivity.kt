@@ -2,41 +2,65 @@ package com.safetylock.pro
 
 import android.app.Activity
 import android.os.Bundle
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.TextView
+import android.graphics.Color
+import android.graphics.Typeface
+import android.view.Gravity
+import android.widget.*
 
 class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val layout = LinearLayout(this).apply {
+        val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(40, 60, 40, 40)
+            gravity = Gravity.CENTER
+            setPadding(30, 40, 30, 40)
+            setBackgroundColor(Color.rgb(18, 24, 38))
         }
 
         val title = TextView(this).apply {
-            text = "SafetyLock Pro"
+            text = "🛡 SafetyLock Pro"
             textSize = 28f
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            setTypeface(null, Typeface.BOLD)
         }
 
         val subtitle = TextView(this).apply {
-            text = "Your phone security starts here"
+            text = "Your Privacy, Our Priority"
             textSize = 16f
+            gravity = Gravity.CENTER
+            setTextColor(Color.LTGRAY)
         }
 
         val button = Button(this).apply {
-            text = "Set Up App Lock"
+            text = "SET UP PIN"
+            textSize = 17f
+
             setOnClickListener {
-                title.text = "SafetyLock Pro is running"
+                val intent = android.content.Intent(
+                    this@MainActivity,
+                    LockActivity::class.java
+                )
+                startActivity(intent)
             }
         }
 
-        layout.addView(title)
-        layout.addView(subtitle)
-        layout.addView(button)
+        root.addView(title)
+        root.addView(subtitle)
 
-        setContentView(layout)
+        val space = android.view.View(this)
+        root.addView(space, LinearLayout.LayoutParams(1, 35))
+
+        root.addView(
+            button,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                60
+            )
+        )
+
+        setContentView(root)
     }
 }
